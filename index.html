@@ -67,16 +67,21 @@ body.gallery-locked{position:fixed;inset-inline:0;overflow:hidden}
 @keyframes sway{50%{transform:translateY(-3px)}}
 .card{min-width:0;border:2px solid var(--b);outline:1px solid var(--b);outline-offset:-5px;border-radius:16px;background:var(--card);padding:9px 6px}
 .card svg{width:100%}
+.bouquet-button{display:block;width:100%;padding:0;border:0;border-radius:12px;background:none;cursor:zoom-in}
+.bouquet-button svg{display:block}
 .card b{display:block;font-size:15px;margin-top:4px}
 .card .sub{display:block;font-size:12px;line-height:1.2;overflow-wrap:anywhere}
 .flower-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0;color:var(--ink);font-size:11px;line-height:1.12;overflow-wrap:anywhere}
 .flower-key b{margin:0;font:20px 'Marck Script',cursive}
 @media(min-width:760px){.fl{gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,340px) minmax(0,1fr)}.bub{padding:9px 14px;font-size:16px;border-radius:26px}.card{border-width:4px;outline-width:2px;outline-offset:-10px;border-radius:26px;padding:22px 28px}.card b{font-size:24px}.card .sub{font-size:16px}.flower-key{grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px}.flower-key b{font-size:26px}.col:first-child .bub:nth-child(even){margin-left:30px}.col:last-child .bub:nth-child(odd){margin-right:30px}}
 #compliment{position:fixed;inset:0;margin:auto;width:min(88vw,460px);max-height:85dvh;padding:0;border:2px solid var(--b);border-radius:24px;background:#fff8f0;color:var(--ink);text-align:center}
-#compliment[open]{animation:compliment-pop .28s ease-out}
+#compliment{overflow:visible}
+#compliment[open] .compliment-inner{animation:compliment-pop .28s ease-out}
 #compliment::backdrop{background:#23151ca8;backdrop-filter:blur(4px)}
-.compliment-inner{padding:28px 20px 20px}
+.compliment-inner{padding:28px 20px 20px;max-height:calc(85dvh - 4px);overflow:auto}
+.burst-petal{position:fixed;z-index:20;pointer-events:none;border-radius:85% 25% 85% 25%}
 #compliment-text{font-size:clamp(22px,6vw,30px);line-height:1.3;margin-bottom:18px;overflow-wrap:anywhere}
+#bouquet-preview svg{display:block;width:100%;max-height:52dvh;margin:0 auto 18px}
 @keyframes compliment-pop{from{opacity:0;transform:scale(.88)}}
 .tab{background:#111;border-radius:28px;padding:12px;width:min(92vw,560px);box-shadow:0 6px 18px #0004}
 .tab iframe,.tab .no{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:grid;place-items:center;background:#222;color:#fff;font-size:15px;padding:12px}
@@ -107,16 +112,16 @@ body.gallery-locked{position:fixed;inset-inline:0;overflow:hidden}
 <p class="sub">надеюсь, тебе понравится, я люблю тебя!</p>
 <div class="grid">
 <button class="tile" aria-label="Фото" onclick="go('p')"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="10" y="12" width="60" height="56" rx="6" fill="#8E1B2E22"/><circle cx="28" cy="30" r="6"/><path d="M12 62l20-20 14 14 10-10 14 14" /></svg></button>
-<button class="tile" aria-label="Цветы" onclick="go('f')"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M30 22c-6 6-4 16 4 18 6-2 8-12 2-18zM48 20c-6 6-3 17 5 18 6-3 7-13 1-18z" fill="#E58A9B"/><path d="M22 36l18 40 20-40z" fill="#8E1B2E55"/></svg></button>
-<button class="tile" aria-label="Песня" onclick="go('s')"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M26 54c-14-10-10-24 0-24 6 0 8 4 8 4s2-4 8-4c10 0 14 14 0 24l-8 8z" fill="#E58A9B"/><path d="M48 46c-8-8-6-18 2-18 4 0 6 3 6 3s2-3 6-3c8 0 10 10 0 18l-6 6z" fill="#8E1B2E88"/></svg></button>
-<button class="tile" aria-label="Письмо" onclick="go('l')"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><rect x="12" y="22" width="56" height="40" rx="4" fill="#E58A9B66"/><path d="M12 24l28 22 28-22"/><path d="M40 12c-6-6-14 2-6 8l6 5 6-5c8-6 0-14-6-8z" fill="#8E1B2E"/></svg></button>
+<button class="tile" id="bouquet-tile" aria-label="Цветы" onclick="go('f')"></button>
+<button class="tile" aria-label="Песня" onclick="go('s')"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" aria-hidden="true"><path d="M55 33l16-9v32l-16-9Z" fill="#E58A9B88"/><rect x="9" y="20" width="47" height="40" rx="8" fill="#fff8f0"/><path d="M33 50l-9-8c-8-8 3-15 9-8 6-7 17 0 9 8Z" fill="#E58A9B"/></svg></button>
+<button class="tile" aria-label="Письмо" onclick="go('l')"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="31" width="60" height="36" rx="6" fill="#fff8f0"/><path d="M12 65l19-15m37 15L49 50M12 34l28 20 28-20"/><path d="M40 25l-8-7c-7-7 2-14 8-7 6-7 15 0 8 7Z" fill="#E58A9B"/></svg></button>
 </div></div></section>
 
 <section class="s" id="p"><button class="btn gallery-back" onclick="go('m')">‹ Назад</button><div class="mid"><div class="wall" id="wall"></div></div><div class="foot"><h2>Наши моменты</h2></div></section>
 <div id="lb"><button class="lb-prev" onclick="lb(cur-1)" aria-label="Предыдущее фото">‹</button><button class="lb-next" onclick="lb(cur+1)" aria-label="Следующее фото">›</button><button class="lb-close" onclick="closePhoto()" aria-label="Закрыть">×</button><img id="li" alt=""><span id="ct"></span></div>
 
 <section class="s" id="f" data-t="Виртуальные цветы"><div class="mid"><div class="fl" id="fl"></div></div></section>
-<dialog id="compliment" aria-labelledby="compliment-text"><div class="compliment-inner"><p id="compliment-text"></p><form method="dialog"><button class="btn" autofocus>Закрыть</button></form></div></dialog>
+<dialog id="compliment" aria-labelledby="compliment-text"><div class="compliment-inner"><p id="compliment-text"></p><div id="bouquet-preview" hidden></div><form method="dialog"><button class="btn" autofocus>Закрыть</button></form></div></dialog>
 
 <section class="s" id="s" data-t="Песня о тебе"><div class="mid">
 <p class="hand" style="font-size:26px;color:var(--ink)">эта песня напоминает мне о тебе (&gt;◡&lt;)</p>
@@ -251,15 +256,42 @@ const bq=`<svg viewBox="0 0 300 330">`+HD.map(([x,y])=>`<path d="M${x} ${y}Q${(x
 `<ellipse cx="92" cy="170" rx="9" ry="22" fill="#9DB46A" stroke="#5f7a30" stroke-width="2" transform="rotate(-55 92 170)"/><ellipse cx="222" cy="165" rx="9" ry="22" fill="#9DB46A" stroke="#5f7a30" stroke-width="2" transform="rotate(50 222 165)"/>`+
 HD.map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(1.25) translate(${-x} ${-y})">${FL[i].s(x,y)}</g>`).join('')+
 `<path d="M66 192L157 322 248 192Q157 232 66 192Z" fill="#8E1B2E" stroke="#5c0f1d" stroke-width="3" stroke-linejoin="round"/><path d="M130 232l27 16 27-16" stroke="#f4c9d2" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+$('#bouquet-tile').innerHTML=bq;
 $('#fl').innerHTML=`<div class="col">${C.lines.slice(0,5).map((t,i)=>bub(t,i*2)).join('')}</div>
-<div class="card">${bq}<b>ГУЛЬНУР</b><div class="flower-key">${FL.map(f=>`<span><b>${f.l}</b>${f.n}</span>`).join('')}</div><span class="sub">мягкий знак спрятался в лилии</span></div>
+<div class="card"><button type="button" class="bouquet-button" aria-label="Увеличить букет">${bq}</button><b>ГУЛЬНУР</b><div class="flower-key">${FL.map(f=>`<span><b>${f.l}</b>${f.n}</span>`).join('')}</div><span class="sub">мягкий знак спрятался в лилии</span></div>
 <div class="col">${C.lines.slice(5).map((t,i)=>bub(t,i*2+1)).join('')}</div>`;
 const compliment=$('#compliment');
+const bouquetPreview=$('#bouquet-preview');
+bouquetPreview.innerHTML=bq;
+function burstPetals(source, layer){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const bounds=source.getBoundingClientRect();
+  const x=bounds.left+bounds.width/2, y=bounds.top+bounds.height/2;
+  const colors=['#ef91ab','#b84466','#f4b9c9','#e66c8c'];
+  for(let i=0;i<36;i++){
+    const petal=document.createElement('span');
+    const size=7+Math.random()*10;
+    const dx=innerWidth*((i%6+Math.random())/6)-x;
+    const dy=innerHeight*((Math.floor(i/6)+Math.random())/6)-y;
+    petal.className='burst-petal';
+    petal.style.cssText=`left:${x}px;top:${y}px;width:${size}px;height:${size*1.4}px;background:${colors[i%colors.length]}`;
+    layer.append(petal);
+    const flight=petal.animate([
+      {transform:'translate(-50%,-50%) scale(.45)',opacity:1},
+      {transform:`translate(${dx}px,${dy}px) rotate(${i*49}deg)`,opacity:0}
+    ],{duration:400+Math.random()*120,easing:'cubic-bezier(.12,.65,.28,1)'});
+    flight.finished.then(()=>petal.remove(),()=>petal.remove());
+  }
+}
+$('#bouquet-tile').addEventListener('click',e=>burstPetals(e.currentTarget,document.body));
 $('#fl').addEventListener('click',e=>{
   const bubble=e.target.closest('.bub');
-  if(!bubble)return;
-  $('#compliment-text').textContent=bubble.textContent;
+  const bouquet=e.target.closest('.bouquet-button');
+  if(!bubble && !bouquet)return;
+  bouquetPreview.hidden=!bouquet;
+  $('#compliment-text').textContent=bubble?.textContent ?? 'Букет для Гульнур';
   compliment.showModal();
+  if(bouquet)burstPetals(bouquet,compliment);
 });
 compliment.addEventListener('click',e=>{if(e.target===compliment)compliment.close()});
 // song
