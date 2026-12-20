@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Для тебя ♡</title>
+<meta property="og:title" content="Для тебя ♡">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♡</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Neucha&display=swap">
+<style>
+:root{--ink:#1E1B1B;--b:#8E1B2E;--bs:#B04A5C;--leaf:#9DB46A;--petal:#E58A9B;--card:rgba(255,250,244,.7)}
+.letter{--ink:#B5486A;--b:#C25476;--bs:#E08AA6;--petal:#F7B6C9;--card:rgba(255,244,248,.72)}
+*{box-sizing:border-box;margin:0}
+body{font:18px/1.4 Neucha,cursive;color:var(--b);background:#e9e4dc url(textures/paper.jpg) center/cover fixed;overflow-x:hidden}
+body.letter{background-image:url(textures/paper-pink.jpg)}
+body::before{content:"";position:fixed;inset:0;background:rgba(255,250,240,.45);pointer-events:none}
+.s{display:none;position:relative;min-height:100dvh;padding:28px 18px calc(18px + env(safe-area-inset-bottom));flex-direction:column;align-items:center;text-align:center}
+#h{
+  padding-block:max(18px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+  padding-inline:max(18px,env(safe-area-inset-left),env(safe-area-inset-right));
+}
+.s.on{display:flex;animation:in .4s}
+@keyframes in{from{opacity:0}}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;gap:14px}
+h1,h2,.hand{font-family:'Marck Script',cursive;font-weight:400;color:var(--b)}
+h1{font-size:clamp(40px,12vw,64px);line-height:1}
+h1 small{display:block;font:inherit;color:var(--ink);font-size:.8em}
+h2{font-size:clamp(34px,10vw,52px);line-height:1.1}
+.btn{font:700 14px Neucha,cursive;letter-spacing:.12em;text-transform:uppercase;color:var(--b);border:2px solid var(--b);background:rgba(255,255,255,.35);border-radius:99px;padding:10px 22px;cursor:pointer;transition:.2s}
+.btn:hover,.btn:focus-visible{background:var(--b);color:#fff8f0}
+.btn:active{transform:scale(.97)}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.foot{width:100%;margin-top:22px;padding-top:12px;border-top:2px dashed var(--b);display:flex;flex-direction:column;align-items:center;gap:6px}
+.cat{mix-blend-mode:multiply;width:clamp(120px,32vw,150px);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.heart{color:#d33;font-size:18px;margin-bottom:-10px}
+.sub{font-size:16px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(86vw,380px)}
+.tile{aspect-ratio:1;border:4px solid var(--b);outline:2px solid var(--b);outline-offset:-10px;border-radius:26px;background:var(--card);display:grid;place-items:center;cursor:pointer;transition:.2s;padding:0;color:var(--b)}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px) rotate(-1deg)}
+.tile svg{width:62%}
+.wall{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 14px;width:min(100%,900px);padding:10px}
+@media(min-width:760px){.wall{grid-template-columns:repeat(5,1fr)}}
+.ph{background:#fff8;border:3px solid var(--petal);border-radius:6px;padding:7px 7px 22px;box-shadow:0 3px 10px #0002;position:relative;cursor:pointer;aspect-ratio:3/4;transform:rotate(var(--r));animation:drop .5s backwards;animation-delay:calc(var(--i)*80ms)}
+.ph::before{content:"♡";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:var(--petal)}
+.ph::after{content:"";position:absolute;top:-9px;left:50%;width:46px;height:16px;margin-left:-23px;background:#f2d5a499;transform:rotate(-3deg)}
+.ph img{position:relative;width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(var(--r))}}
+.note{font-family:'Marck Script';font-size:20px;color:var(--bs);margin-top:4px}
+#lb{display:flex;position:fixed;inset:0;z-index:9;background:#23151cdb;backdrop-filter:blur(6px);align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#fff;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+#lb.on{visibility:visible;opacity:1;transition-delay:0s}
+#lb img{max-width:calc(100% - 96px);max-height:78dvh;padding:7px 7px 18px;background:#fff8f0;border:2px solid #e58a9b;border-radius:6px;object-fit:contain;box-shadow:0 12px 40px #0006}
+#lb button{position:absolute;z-index:1;display:grid;place-items:center;width:44px;height:44px;padding:0;background:#fff8f026;border:1px solid #fff8f080;border-radius:50%;color:#fff;font:30px/1 system-ui;cursor:pointer}
+#lb button:hover{background:#fff8f04d}
+.lb-prev,.lb-next{top:50%;transform:translateY(-50%)}
+.lb-prev{left:max(4px,env(safe-area-inset-left))}
+.lb-next{right:max(4px,env(safe-area-inset-right))}
+.lb-close{top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right))}
+.fl{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(100%,1000px)}
+.col{display:flex;flex-direction:column;gap:12px;width:100%;max-width:300px}
+.col:nth-of-type(2){order:3}
+.bub{border:2px solid var(--b);border-radius:26px;background:var(--card);padding:9px 14px;font-size:16px;color:var(--ink);animation:in .5s backwards,sway 4s ease-in-out infinite;animation-delay:calc(var(--i)*150ms),0s}
+@keyframes sway{50%{transform:translateY(-3px)}}
+.card{order:-1;border:4px solid var(--b);outline:2px solid var(--b);outline-offset:-10px;border-radius:26px;background:var(--card);padding:22px 28px;width:min(80vw,260px)}
+.card svg{width:100%}
+.card b{display:block;font-size:24px;margin-top:4px}
+@media(min-width:760px){.fl{flex-direction:row;align-items:center;justify-content:center}.card{order:0}.col:nth-of-type(2){order:0}.col:first-child .bub:nth-child(even){margin-left:30px}.col:last-child .bub:nth-child(odd){margin-right:30px}}
+.tab{background:#111;border-radius:28px;padding:12px;width:min(92vw,560px);box-shadow:0 6px 18px #0004}
+.tab iframe,.tab .no{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:grid;place-items:center;background:#222;color:#fff;font-size:15px;padding:12px}
+.pill{background:var(--b);color:#fff8f0;border-radius:6px;padding:7px 16px;font-weight:700;font-size:14px}
+.paper{background:var(--card);border-radius:6px;padding:26px 22px;width:min(100%,560px);text-align:left;font:22px/1.65 'Marck Script',cursive;color:var(--ink);box-shadow:0 4px 18px #c254761f}
+.paper p{margin-bottom:14px;animation:in 1s backwards;animation-delay:calc(var(--i)*900ms)}
+.fall{position:fixed;top:-30px;color:var(--petal);pointer-events:none;animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translateY(110vh) rotate(260deg)}}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="s" id="h"><div class="mid">
+<img class="cat" src="art/cat-hello.png" alt=""><div class="heart">♥</div>
+<h1><small>Привет,</small>моя любовь!</h1>
+<p class="sub">хочешь увидеть свой подарок?</p>
+<div class="row"><button class="btn" onclick="go('m')">Да, конечно</button><button class="btn" onclick="go('no')">Нет, спасибо</button></div></div></section>
+
+<section class="s" id="no"><div class="mid">
+<img class="cat" src="art/cat-please.png" alt="">
+<h2>Я обещаю, тебе понравится</h2>
+<button class="btn" onclick="go('m')">Ну ладна</button></div></section>
+
+<section class="s" id="m"><div class="mid">
+<h1 style="font-size:clamp(34px,10vw,52px)">Это для тебя!</h1>
+<p class="sub">надеюсь, тебе понравится, я люблю тебя!</p>
+<div class="grid">
+<button class="tile" aria-label="Фото" onclick="go('p')"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="10" y="12" width="60" height="56" rx="6" fill="#8E1B2E22"/><circle cx="28" cy="30" r="6"/><path d="M12 62l20-20 14 14 10-10 14 14" /></svg></button>
+<button class="tile" aria-label="Цветы" onclick="go('f')"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M30 22c-6 6-4 16 4 18 6-2 8-12 2-18zM48 20c-6 6-3 17 5 18 6-3 7-13 1-18z" fill="#E58A9B"/><path d="M22 36l18 40 20-40z" fill="#8E1B2E55"/></svg></button>
+<button class="tile" aria-label="Песня" onclick="go('s')"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M26 54c-14-10-10-24 0-24 6 0 8 4 8 4s2-4 8-4c10 0 14 14 0 24l-8 8z" fill="#E58A9B"/><path d="M48 46c-8-8-6-18 2-18 4 0 6 3 6 3s2-3 6-3c8 0 10 10 0 18l-6 6z" fill="#8E1B2E88"/></svg></button>
+<button class="tile" aria-label="Письмо" onclick="go('l')"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><rect x="12" y="22" width="56" height="40" rx="4" fill="#E58A9B66"/><path d="M12 24l28 22 28-22"/><path d="M40 12c-6-6-14 2-6 8l6 5 6-5c8-6 0-14-6-8z" fill="#8E1B2E"/></svg></button>
+</div></div></section>
+
+<section class="s" id="p" data-t="Наши моменты"><div class="mid"><div class="wall" id="wall"></div></div></section>
+<div id="lb"><button class="lb-prev" onclick="lb(cur-1)" aria-label="Предыдущее фото">‹</button><button class="lb-next" onclick="lb(cur+1)" aria-label="Следующее фото">›</button><button class="lb-close" onclick="closePhoto()" aria-label="Закрыть">×</button><img id="li" alt=""><span id="ct"></span></div>
+
+<section class="s" id="f" data-t="Виртуальные цветы"><div class="mid"><div class="fl" id="fl"></div></div></section>
+
+<section class="s" id="s" data-t="Песня о тебе"><div class="mid">
+<p class="hand" style="font-size:26px;color:var(--ink)">эта песня напоминает мне о тебе (&gt;◡&lt;)</p>
+<div class="tab" id="yt"></div>
+<p class="hand" id="st" style="font-size:24px"></p><span class="pill" id="sec"></span></div></section>
+
+<section class="s" id="l" data-t="Письмо для тебя"><div class="mid"><div class="paper" id="ltr"></div></div></section>
+
+<script>
+const C={
+ from:"Тёмка",
+ flower:["ТЮЛЬПАНЫ","твои любимые цветы"],
+ lines:["Ты нежная, как букет только что распустившихся цветов.","Тебе даже не нужно стараться, чтобы выглядеть потрясающе.","Твоя улыбка делает любой серый день цветным.","С тобой я будто гуляю по цветущему саду.","Рядом с тобой даже обычные моменты становятся особенными.","Не знаю, как у тебя получается, но с каждым днём ты нравишься мне всё больше.","Твоя улыбка способна поднять настроение даже в самый плохой день.","Ты красивая даже тогда, когда сама этого не замечаешь.","Тебе даже не нужно стараться, чтобы выглядеть потрясающе.","У тебя невероятно красивые глаза, от которых сложно отвести взгляд."],
+ song:{id:"2Vv-BfVoq4g",title:"Perfect",artist:"Ed Sheeran",message:"Ты для меня идеальная"},
+ letter:[
+  "Моя любимая,",
+  "Я давно хотел написать тебе просто так, без какого-либо праздника или особенного повода. Ведь не обязательно ждать определённого дня, чтобы напомнить тебе о том, как сильно я тебя люблю и как много ты для меня значишь.",
+  "Мне очень нравится проводить с тобой время, разговаривать обо всём на свете, смеяться над всякими глупостями и даже просто молчать рядом с тобой. С тобой мне спокойно, тепло и хорошо. Даже когда у меня плохое настроение или что-то не получается, один разговор с тобой может сделать мой день намного лучше.",
+  "Я люблю твои красивые глаза, твою улыбку, твой голос, твой смех и даже то, как ты иногда обижаешься на меня. Люблю все эти маленькие мелочи, которые делают тебя именно такой, какая ты есть.",
+  "Возможно, я не всегда правильно выражаю свои чувства, иногда не говорю нужных слов или не уделяю тебе столько внимания, сколько хотелось бы. Но знай, что ты действительно очень важна для меня. Я ценю каждый момент, проведённый вместе, и очень дорожу нашими отношениями.",
+  "Мне хочется чаще видеть твою улыбку, обнимать тебя, радовать, поддерживать и быть рядом, когда тебе тяжело. Хочется вместе создавать новые воспоминания, смеяться, путешествовать и просто наслаждаться временем друг с другом.",
+  "Спасибо тебе за твою заботу, нежность, терпение и за то, что ты есть в моей жизни. Я очень счастлив, что встретил именно тебя.",
+  "Я думаю о тебе намного чаще, чем говорю, скучаю по тебе сильнее, чем показываю, и люблю тебя больше, чем могу описать словами."
+ ]
+};
+const $=s=>document.querySelector(s),ids=['h','no','m','p','f','s','l'],R=[-3,2,-2,4,-4,3,-1,2,-3,1];
+const go=i=>location.hash=i;
+// footers
+document.querySelectorAll('[data-t]').forEach(s=>s.insertAdjacentHTML('beforeend',`<div class="foot"><button class="btn" onclick="go('m')">Назад</button><h2>${s.dataset.t}</h2></div>`));
+// photos
+const P=Array.from({length:10},(_,i)=>`photos/${String(i+1).padStart(2,'0')}.jpg`);let cur=0;
+$('#wall').innerHTML=P.map((p,i)=>`<figure class="ph" style="--r:${R[i]}deg;--i:${i}" onclick="lb(${i})"><img src="${p}" alt="Фото ${i+1}" loading="lazy" onerror="this.remove()"></figure>`).join('');
+let slideAnimation, returnAnimation, photoRequest=0;
+async function lb(i){
+  const request=++photoRequest;
+  returnAnimation?.cancel();
+  const viewer=$('#lb'), photo=$('#li');
+  const direction=Math.sign(i-cur);
+  const opening=!viewer.classList.contains('on');
+  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cur=(i+P.length)%P.length;
+  slideAnimation?.cancel();
+  photo.src=P[cur];
+  photo.alt=`Фото ${cur+1}`;
+  $('#ct').textContent=`${cur+1} / ${P.length}`;
+  if(opening && !reduceMotion){
+    await photo.decode().catch(()=>{});
+    if(request!==photoRequest)return;
+    const thumbnail=$('#wall').children[cur]?.querySelector('img');
+    const from=thumbnail?.getBoundingClientRect(), to=photo.getBoundingClientRect();
+    if(photo.naturalWidth && from?.width && to.width){
+      slideAnimation=photo.animate([
+        {transformOrigin:'top left',transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`},
+        {transformOrigin:'top left',transform:'none'}
+      ],{duration:380,easing:'cubic-bezier(.2,.75,.3,1)'});
+    }
+  }
+  viewer.classList.add('on');
+  if(!opening && direction && !reduceMotion) slideAnimation=photo.animate([
+    {opacity:0,transform:`translateX(${direction*28}px)`},
+    {opacity:1,transform:'translateX(0)'}
+  ],{duration:280,easing:'ease-out'});
+}
+function closePhoto(){
+  const viewer=$('#lb'), photo=$('#li');
+  if(!viewer.classList.contains('on'))return;
+  const thumbnail=$('#wall').children[cur]?.querySelector('img');
+  const from=photo.getBoundingClientRect(), to=thumbnail?.getBoundingClientRect();
+  const opacity=getComputedStyle(photo).opacity;
+  viewer.classList.remove('on');
+  if(!photo.naturalWidth || !to?.width || !from.width || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const copy=photo.cloneNode();
+  copy.removeAttribute('id');
+  copy.alt='';
+  Object.assign(copy.style,{
+    position:'fixed',zIndex:10,pointerEvents:'none',left:`${from.left}px`,top:`${from.top}px`,
+    width:`${from.width}px`,height:`${from.height}px`,objectFit:'contain',
+    padding:'7px 7px 18px',background:'#fff8f0',border:'2px solid #e58a9b',borderRadius:'6px',
+    transformOrigin:'top left'
+  });
+  document.body.append(copy);
+  photo.style.visibility='hidden';
+  returnAnimation=copy.animate([
+    {transform:'none',opacity},
+    {offset:.75,opacity},
+    {transform:`translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width},${to.height/from.height})`,opacity:0}
+  ],{duration:360,easing:'cubic-bezier(.3,.65,.3,1)',fill:'forwards'});
+  const cleanup=()=>{copy.remove();photo.style.visibility=''};
+  returnAnimation.finished.then(cleanup,cleanup);
+}
+$('#lb').addEventListener('click',e=>{if(e.target===e.currentTarget)closePhoto()});
+let x0;$('#lb').addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+$('#lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)lb(cur+(d<0?1:-1))});
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key=='Escape')closePhoto();if(e.key=='ArrowRight')lb(cur+1);if(e.key=='ArrowLeft')lb(cur-1)});
+// flowers
+const bub=(t,i)=>`<div class="bub" style="--i:${i}">${t}</div>`;
+const pet=(x,y,n,rx,ry,off,fill,stk)=>Array.from({length:n},(_,i)=>`<ellipse cx="${x}" cy="${y-off}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stk}" stroke-width="2" transform="rotate(${i*360/n} ${x} ${y})"/>`).join('');
+const ctr=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#5c3b1e" stroke-width="2"/>`;
+const FL=[
+ {l:'Г',n:'гербера',s:(x,y)=>pet(x,y,12,4.5,14,14,'#f0607a','#8E1B2E')+ctr(x,y,7,'#7a3b1e')},
+ {l:'У',n:'узамбарская фиалка',s:(x,y)=>pet(x,y,5,10,11,10,'#9a6fd0','#4b2a7b')+ctr(x,y,5,'#f5d142')},
+ {l:'Ль',n:'лилия',s:(x,y)=>pet(x,y,6,7,18,15,'#f7a8c0','#8E1B2E')+`<path d="M${x} ${y}l-8-14M${x} ${y}l8-14M${x} ${y}v-16" stroke="#c9372c" stroke-width="2.5"/>`},
+ {l:'Н',n:'незабудка',s:(x,y)=>pet(x,y,5,9,10,9,'#8fc3f0','#2c5f94')+ctr(x,y,4,'#f5d142')},
+ {l:'У',n:'узамбарская фиалка',s:(x,y)=>pet(x,y,5,10,11,10,'#f08fc0','#8E1B2E')+ctr(x,y,5,'#f5d142')},
+ {l:'Р',n:'роза',s:(x,y)=>`<circle cx="${x}" cy="${y}" r="19" fill="#d9334b" stroke="#8E1B2E" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="12" fill="#e5586b" stroke="#8E1B2E" stroke-width="2"/><path d="M${x-6} ${y}a6 6 0 1 1 6 6" fill="none" stroke="#8E1B2E" stroke-width="2"/>`}
+];
+const HD=[[72,128],[110,88],[158,68],[206,88],[244,128],[158,122]];
+const bq=`<svg viewBox="0 0 300 330">`+HD.map(([x,y])=>`<path d="M${x} ${y}Q${(x+157)/2} 190 157 220" stroke="#6f8a3c" stroke-width="5" fill="none"/>`).join('')+
+`<ellipse cx="92" cy="170" rx="9" ry="22" fill="#9DB46A" stroke="#5f7a30" stroke-width="2" transform="rotate(-55 92 170)"/><ellipse cx="222" cy="165" rx="9" ry="22" fill="#9DB46A" stroke="#5f7a30" stroke-width="2" transform="rotate(50 222 165)"/>`+
+HD.map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(1.25) translate(${-x} ${-y})">${FL[i].s(x,y)}</g>`).join('')+
+`<path d="M66 192L157 322 248 192Q157 232 66 192Z" fill="#8E1B2E" stroke="#5c0f1d" stroke-width="3" stroke-linejoin="round"/><path d="M130 232l27 16 27-16" stroke="#f4c9d2" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+$('#fl').innerHTML=`<div class="col">${C.lines.slice(0,5).map((t,i)=>bub(t,i*2)).join('')}</div>
+<div class="card" style="width:min(90vw,340px)">${bq}<b>ГУЛЬНУР</b><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0">${FL.map(f=>`<span style="width:30%;font-size:12px;line-height:1.1;color:var(--ink)"><b style="display:block;font:26px 'Marck Script',cursive;margin:0">${f.l}</b>${f.n}</span>`).join('')}</div><span class="sub">мягкий знак спрятался в лилии</span></div>
+<div class="col">${C.lines.slice(5).map((t,i)=>bub(t,i*2+1)).join('')}</div>`;
+// song
+$('#st').textContent=`${C.song.title} — ${C.song.artist}`;
+$('#sec').textContent=C.song.message;
+function vid(){const s=C.song;return s.id?`<a href="https://youtu.be/${s.id}" target="_blank" rel="noopener" style="display:grid;place-items:center;aspect-ratio:16/9;border-radius:12px;background:#222 url(https://i.ytimg.com/vi/${s.id}/hqdefault.jpg) center/cover;color:#fff;font-size:56px;text-decoration:none;text-shadow:0 2px 8px #000">▶</a>`:`<div class="no">Вставь id видео YouTube в C.song.id</div>`}
+// letter
+$('#ltr').innerHTML=C.letter.map((t,i)=>`<p style="--i:${i}">${t}</p>`).join('')+`<p style="--i:${C.letter.length};text-align:right">Твой ${C.from} ♡</p>`;
+for(let i=0;i<10;i++){const h=document.createElement('span');h.className='fall';h.textContent=i%2?'♥':'✿';h.style.cssText=`left:${Math.random()*96}vw;font-size:${14+Math.random()*14}px;animation-duration:${9+Math.random()*8}s;animation-delay:${-Math.random()*12}s;display:none`;h.dataset.f=1;document.body.append(h)}
+// router
+function show(){let id=location.hash.slice(1);if(!ids.includes(id))id='h';ids.forEach(i=>$('#'+i).classList.toggle('on',i==id));document.body.classList.toggle('letter',id=='l');
+document.querySelectorAll('[data-f]').forEach(h=>h.style.display=id=='l'?'block':'none');
+$('#yt').innerHTML=id=='s'?vid():'';photoRequest++;returnAnimation?.cancel();$('#lb').classList.remove('on');scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
