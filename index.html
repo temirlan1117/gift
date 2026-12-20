@@ -83,12 +83,12 @@ h2{font-size:clamp(34px,10vw,52px);line-height:1.1}
 <img class="cat" src="art/cat-hello.png" alt=""><div class="heart">♥</div>
 <h1><small>Привет,</small>моя любовь!</h1>
 <p class="sub">хочешь увидеть свой подарок?</p>
-<div class="row"><button class="btn" onclick="go('m')">Да, конечно</button><button class="btn" onclick="go('no')">Нет, спасибо</button></div></div></section>
+<div class="row"><button class="btn" onclick="acceptGift()">Да, конечно</button><button class="btn" onclick="go('no')">Нет, спасибо</button></div></div></section>
 
 <section class="s" id="no"><div class="mid">
 <img class="cat" src="art/cat-please.png" alt="">
 <h2>Я обещаю, тебе понравится</h2>
-<button class="btn" onclick="go('m')">Ну ладна</button></div></section>
+<button class="btn" onclick="acceptGift()">Ну ладна</button></div></section>
 
 <section class="s" id="m"><div class="mid">
 <h1 style="font-size:clamp(34px,10vw,52px)">Это для тебя!</h1>
@@ -131,6 +131,15 @@ const C={
 };
 const $=s=>document.querySelector(s),ids=['h','no','m','p','f','s','l'],R=[-3,2,-2,4,-4,3,-1,2,-3,1];
 const go=i=>location.hash=i;
+const giftOpenedKey='giftOpened';
+function acceptGift(){
+  try{localStorage.setItem(giftOpenedKey,'1')}catch{}
+  go('m');
+}
+function defaultScreen(){
+  try{if(localStorage.getItem(giftOpenedKey)==='1')return 'm'}catch{}
+  return 'h';
+}
 // footers
 document.querySelectorAll('[data-t]').forEach(s=>s.insertAdjacentHTML('beforeend',`<div class="foot"><button class="btn" onclick="go('m')">Назад</button><h2>${s.dataset.t}</h2></div>`));
 // photos
@@ -226,7 +235,7 @@ function vid(){const s=C.song;return s.id?`<a href="https://youtu.be/${s.id}" ta
 $('#ltr').innerHTML=C.letter.map((t,i)=>`<p style="--i:${i}">${t}</p>`).join('')+`<p style="--i:${C.letter.length};text-align:right">Твой ${C.from} ♡</p>`;
 for(let i=0;i<10;i++){const h=document.createElement('span');h.className='fall';h.textContent=i%2?'♥':'✿';h.style.cssText=`left:${Math.random()*96}vw;font-size:${14+Math.random()*14}px;animation-duration:${9+Math.random()*8}s;animation-delay:${-Math.random()*12}s;display:none`;h.dataset.f=1;document.body.append(h)}
 // router
-function show(){let id=location.hash.slice(1);if(!ids.includes(id))id='h';ids.forEach(i=>$('#'+i).classList.toggle('on',i==id));document.body.classList.toggle('letter',id=='l');
+function show(){let id=location.hash.slice(1)||defaultScreen();if(!ids.includes(id))id='h';ids.forEach(i=>$('#'+i).classList.toggle('on',i==id));document.body.classList.toggle('letter',id=='l');
 document.querySelectorAll('[data-f]').forEach(h=>h.style.display=id=='l'?'block':'none');
 $('#yt').innerHTML=id=='s'?vid():'';photoRequest++;returnAnimation?.cancel();$('#lb').classList.remove('on');scrollTo(0,0)}
 addEventListener('hashchange',show);show();
