@@ -92,9 +92,22 @@ body.gallery-locked{position:fixed;inset-inline:0;overflow:hidden}
 .tab iframe,.tab .no{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:grid;place-items:center;background:#222;color:#fff;font-size:15px;padding:12px}
 .pill{background:var(--b);color:#fff8f0;border-radius:6px;padding:7px 16px;font-weight:700;font-size:14px}
 .paper{background:var(--card);border-radius:6px;padding:26px 22px;width:min(100%,560px);text-align:left;font:22px/1.65 'Marck Script',cursive;color:var(--ink);box-shadow:0 4px 18px #c254761f}
-.paper p{margin-bottom:14px;animation:in 1s backwards;animation-delay:calc(var(--i)*900ms)}
-.fall{position:fixed;top:-30px;color:var(--petal);pointer-events:none;animation:fall linear infinite;z-index:1}
-@keyframes fall{to{transform:translateY(110vh) rotate(260deg)}}
+.paper:not([hidden]){animation:unfold .65s ease-out both}
+.paper p{margin-bottom:14px;animation:in 1s backwards;animation-delay:calc(450ms + var(--i)*900ms)}
+@keyframes unfold{from{opacity:0;transform:translateY(-18px) scale(.84,.25);transform-origin:top center;clip-path:inset(0 0 70% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.letter-envelope{width:min(100%,420px);padding:0;border:0;border-radius:16px;background:none;color:var(--b);cursor:pointer;filter:drop-shadow(0 9px 14px #8e1b2e30)}
+.letter-envelope svg{display:block;width:100%;overflow:visible}
+.envelope-flap{transform-origin:50% 30px;transition:transform .42s ease-in-out .18s}
+.envelope-sheet{transition:transform .36s ease-out .36s}
+.seal-left{clip-path:inset(0 50% 0 0)}
+.seal-right{clip-path:inset(0 0 0 50%)}
+.seal-left,.seal-right{transition:transform .3s ease-out,opacity .3s ease-out}
+.letter-envelope.opening .seal-left{transform:translate(-12px,6px) rotate(-4deg);opacity:0}
+.letter-envelope.opening .seal-right{transform:translate(12px,-6px) rotate(4deg);opacity:0}
+.letter-envelope.opening .envelope-flap{transform:scaleY(-1)}
+.letter-envelope.opening .envelope-sheet{transform:translateY(-42px)}
+.fall{position:fixed;top:-42px;color:var(--petal);opacity:.72;pointer-events:none;animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translateY(calc(100dvh + 84px)) rotate(260deg)}}
 :focus-visible{outline:3px solid var(--b);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -133,7 +146,18 @@ body.gallery-locked{position:fixed;inset-inline:0;overflow:hidden}
 <div class="tab" id="yt"></div>
 <p class="hand" id="st" style="font-size:24px"></p><span class="pill" id="sec"></span></div></section>
 
-<section class="s" id="l" data-t="Письмо для тебя"><div class="mid"><div class="paper" id="ltr"></div></div></section>
+<section class="s" id="l" data-t="Письмо для тебя"><div class="mid">
+<button class="letter-envelope" id="letter-envelope" type="button" aria-label="Сломать сургучную печать и открыть письмо" aria-controls="ltr" aria-expanded="false">
+<svg viewBox="0 0 320 215" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+<defs><g id="wax-seal"><circle cx="160" cy="120" r="23" fill="#a93657"/><path d="M160 132l-10-9c-8-7 2-16 10-9 8-7 18 2 10 9Z" fill="#ffd3dd" stroke="none"/></g></defs>
+<rect x="16" y="30" width="288" height="170" rx="14" fill="#f5c8d5"/>
+<g class="envelope-sheet"><rect x="43" y="64" width="234" height="113" rx="6" fill="#fff7f2"/><path d="M68 90h184M68 105h154" stroke="#e5a1b6" stroke-linecap="round"/></g>
+<path d="M16 49l133 88a20 20 0 0 0 22 0l133-88v137q0 14-14 14H30q-14 0-14-14Z" fill="#ffedf2"/>
+<path d="M20 193l96-74m184 74-96-74" fill="none" stroke="#d68aa1"/>
+<path d="M21 31h278L168 131q-8 6-16 0Z" fill="#f8d6e0" class="envelope-flap"/>
+<use href="#wax-seal" class="seal-left"/><use href="#wax-seal" class="seal-right"/>
+</svg></button>
+<div class="paper" id="ltr" hidden tabindex="-1"></div></div></section>
 
 <script>
 const C={
@@ -309,10 +333,35 @@ $('#st').textContent=`${C.song.title} — ${C.song.artist}`;
 $('#sec').textContent=C.song.message;
 function vid(){const s=C.song;return s.id?`<a href="https://youtu.be/${s.id}" target="_blank" rel="noopener" style="display:grid;place-items:center;aspect-ratio:16/9;border-radius:12px;background:#222 url(https://i.ytimg.com/vi/${s.id}/hqdefault.jpg) center/cover;color:#fff;font-size:56px;text-decoration:none;text-shadow:0 2px 8px #000">▶</a>`:`<div class="no">Вставь id видео YouTube в C.song.id</div>`}
 // letter
-$('#ltr').innerHTML=C.letter.map((t,i)=>`<p style="--i:${i}">${t}</p>`).join('')+`<p style="--i:${C.letter.length};text-align:right">Твой ${C.from} ♡</p>`;
-for(let i=0;i<10;i++){const h=document.createElement('span');h.className='fall';h.textContent=i%2?'♥':'✿';h.style.cssText=`left:${Math.random()*96}vw;font-size:${14+Math.random()*14}px;animation-duration:${9+Math.random()*8}s;animation-delay:${-Math.random()*12}s;display:none`;h.dataset.f=1;document.body.append(h)}
+const letterEnvelope=$('#letter-envelope'), letterPaper=$('#ltr');
+let letterOpening;
+letterPaper.innerHTML=C.letter.map((t,i)=>`<p style="--i:${i}">${t}</p>`).join('')+`<p style="--i:${C.letter.length};text-align:right">Твой ${C.from} ♡</p>`;
+function revealLetter(){
+  letterEnvelope.hidden=true;
+  letterEnvelope.setAttribute('aria-expanded','true');
+  letterPaper.hidden=false;
+  scrollTo(0,0);
+  letterPaper.focus({preventScroll:true});
+}
+letterEnvelope.addEventListener('click',()=>{
+  if(letterEnvelope.classList.contains('opening'))return;
+  letterEnvelope.classList.add('opening');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)revealLetter();
+  else letterOpening=setTimeout(revealLetter,720);
+});
+for(let i=0;i<10;i++){
+  const particle=document.createElement('span');
+  const side=i<5?'left':'right';
+  particle.className='fall';
+  particle.textContent=i%2?'♥':'✿';
+  particle.setAttribute('aria-hidden','true');
+  particle.style.cssText=`${side}:${1+(i%5)*2.6}%;font-size:${14+Math.random()*10}px;animation-duration:${8+i*.45}s;animation-delay:${-(i%5)*1.7-1}s;display:none`;
+  particle.dataset.f=1;
+  document.body.append(particle);
+}
 // router
 function show(){let id=location.hash.slice(1)||defaultScreen();if(!ids.includes(id))id='h';ids.forEach(i=>$('#'+i).classList.toggle('on',i==id));document.body.classList.toggle('letter',id=='l');
+clearTimeout(letterOpening);letterEnvelope.hidden=false;letterEnvelope.classList.remove('opening');letterEnvelope.setAttribute('aria-expanded','false');letterPaper.hidden=true;
 document.querySelectorAll('[data-f]').forEach(h=>h.style.display=id=='l'?'block':'none');
 $('#yt').innerHTML=id=='s'?vid():'';if(compliment.open)compliment.close();photoRequest++;returnAnimation?.cancel();$('#lb').classList.remove('on');unlockGalleryScroll();scrollTo(0,0)}
 addEventListener('hashchange',show);show();
